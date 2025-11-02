@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRCTC Next Generation eTicketing System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<style>
+body {
+font-family: 'Poppins', sans-serif; background-color: #f8f9fa;
+color: #333;
+}
+.navbar {
+background-color: #ffffff;
+box-shadow: 0 2px 10px rgba(0,0,0,.1); padding: 15px 0;
+}
+.navbar-brand img { height: 50px; height: 70px;
+}
+.nav-link { color: #333;
+font-weight: 500;
+margin: 0 10px;
+transition: color 0.3s, transform 0.3s;
+}
+.nav-link:hover { color: #007bff;
+transform: translateY(-2px);
+}
+.nav-link.active { color: #007bff;
+border-bottom: 2px solid #007bff;
+}
+.account-img { width: 40px; height: 40px;
+border-radius: 50%; object-fit: cover;
+border: 2px solid #007bff; transition: transform 0.3s; cursor: pointer;
+}
+.account-img:hover { transform: scale(1.1);
+}
+.hero-section {
+background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('hero-bg.jpg') no-repeat center center; background-size: cover;
+height: 500px; display: flex;
+align-items: center; color: #ffffff;
+}
+.hero-content {
+text-align: center;
+}
+.hero-content h1 { font-size: 3rem; font-weight: 700;
+margin-bottom: 20px;
+}
+.search-section { background-color: #ffffff; padding: 30px 0;
+box-shadow: 0 4px 6px rgba(0,0,0,.1); margin-top: -50px;
+border-radius: 10px;
+}
+.search-tabs .nav-link { color: #6c757d;
+font-weight: 500; border: none; padding: 10px 20px; border-radius: 25px; transition: all 0.3s;
+}
+.search-tabs .nav-link.active { color: #ffffff;
+background-color: #007bff;
+}
+.search-form input, .search-form select { height: 50px;
+border: 1px solid #ced4da; border-radius: 25px; padding: 0 20px;
+}
+.search-btn { height: 50px;
+background-color: #007bff; color: #ffffff;
+font-weight: 500; border: none; border-radius: 25px;
+transition: background-color 0.3s, transform 0.3s;
+}
+.search-btn:hover { background-color: #0056b3; transform: translateY(-2px);
+}
+.section-title {
+text-align: center; margin-bottom: 40px;
+}
+.section-title h2 { font-size: 2.5rem; font-weight: 700;
+color: #333;
+}
+.popular-destinations { padding: 80px 0;
+}
+.destination-card { border: none; border-radius: 15px; overflow: hidden;
+transition: transform 0.3s, box-shadow 0.3s; margin-bottom: 30px;
+}
+.destination-card:hover { transform: translateY(-10px);
+box-shadow: 0 10px 20px rgba(0,0,0,.1);
+}
+.destination-card img { height: 200px; object-fit: cover;
+}
+.offers-section {
+background-color: #f1f8ff; padding: 80px 0;
+}
+.offer-card {
+background-color: #ffffff; border-radius: 15px; padding: 30px;
+text-align: center;
+transition: transform 0.3s, box-shadow 0.3s;
+}
+.offer-card:hover {
+transform: translateY(-10px);
+box-shadow: 0 10px 20px rgba(0,0,0,.1);
+}
+.offer-icon {
+font-size: 3rem; color: #007bff;
+ 
+
+
+margin-bottom: 20px;
+}
+footer {
+background-color: #333; color: #ffffff;
+padding: 50px 0;
+}
+.footer-links a { color: #ffffff;
+text-decoration: none; transition: color 0.3s;
+}
+.footer-links a:hover { color: #007bff;
+}
+.social-icons a { color: #ffffff;
+font-size: 1.5rem; margin-right: 15px;
+transition: color 0.3s, transform 0.3s;
+}
+.social-icons a:hover { color: #007bff;
+transform: translateY(-3px);
+}
+/* User Dashboard Styles */
+.user-dashboard { display: none; position: fixed; top: 0;
+right: 0; width: 300px; height: 100%;
+background-color: #ffffff;
+box-shadow: -5px 0 15px rgba(0,0,0,0.1); z-index: 1000;
+overflow-y: auto; padding: 20px;
+}
+.user-dashboard h3 { margin-bottom: 20px; padding-bottom: 10px;
+border-bottom: 1px solid #e0e0e0;
+}
+.user-dashboard ul { list-style-type: none; padding: 0;
+}
+.user-dashboard ul li { margin-bottom: 15px;
+}
+.user-dashboard ul li a { color: #333;
+text-decoration: none; transition: color 0.3s;
+}
+.user-dashboard ul li a:hover { color: #007bff;
+}
+.close-dashboard { position: absolute; top: 10px;
+right: 10px;
+font-size: 1.5rem; cursor: pointer; color: #333;
+}
+.auth-modal { display: none; position: fixed; z-index: 1000;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%; overflow: auto;
+background-color: rgba(0,0,0,0.4);
+}
+ 
+
+
+.auth-modal-content { background-color: #fefefe; margin: 15% auto; padding: 20px;
+border: 1px solid #888; width: 300px;
+border-radius: 5px;
+}
+.close-modal { color: #aaa; float: right;
+font-size: 28px; font-weight: bold; cursor: pointer;
+}
+.close-modal:hover,
+.close-modal:focus { color: black;
+text-decoration: none; cursor: pointer;
+}
+.auth-form input { width: 100%; padding: 10px; margin: 10px 0;
+border: 1px solid #ddd; border-radius: 4px;
+}
+.auth-form button { width: 100%; padding: 10px;
+background-color: #007bff; color: white;
+border: none; border-radius: 4px; cursor: pointer;
+}
+.auth-form button:hover { background-color: #0056b3;
+}
+.switch-form {
+text-align: center; margin-top: 10px;
+}
+.switch-form a { color: #007bff;
+text-decoration: none;
+}
+.hero-section {
+background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('indian-railways-bg.png') no-repeat center center; background-size: cover;
+height: 500px; display: flex;
+align-items: center; color: #ffffff;
+}
+.hero-content {
+text-align: center; width: 100%;
+}
+.hero-content h1 { font-size: 3.5rem; font-weight: 700;
+margin-bottom: 20px;
+text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+.hero-content p { font-size: 1.5rem;
+text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light">
+<div class="container">
+<a class="navbar-brand" href="#"><img src="irctc.png" alt="IRCTC Logo"></a>
+<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="#navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ml-auto">
+<li class="nav-item">
+<a class="nav-link active" href="#">Home</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#">Trains</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#">Buses</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#">Flights</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#">Hotels</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#">Holidays</a>
+</li>
+</ul>
+<div class="ml-3">
+<button id="loginBtn" class="btn btn-outline-primary mr-2">Login</button>
+<button id="signupBtn" class="btn btn-primary">Sign Up</button>
+<img src="me.jpg" alt="User Avatar" class="account-img" id="userAvatar">
+</div>
+</div>
+</div>
+</nav>
+<!-- Login Modal -->
+<div id="loginModal" class="auth-modal">
+	<div class="auth-modal-content">
+		<span class="close-modal">&times;</span>
+		<h2>Login</h2>
+		<form class="auth-form">
+			<input type="text" placeholder="Username or Email" required>
+			<input type="password" placeholder="Password" required>
+			<button type="submit">Login</button>
+		</form>
+		<div class="switch-form">
+			<p>Don't have an account? <a href="#" id="switchToSignup">Sign up</a></p>
+		</div>
+	</div>
+</div>
+<!-- Signup Modal -->
+<div id="signupModal" class="auth-modal">
+	<div class="auth-modal-content">
+		<span class="close-modal">&times;</span>
+		<h2>Sign Up</h2>
+		<form class="auth-form">
+			<input type="text" placeholder="User Name" required>
+			<input type="tel" placeholder="Mobile Number" required>
+			<input type="password" placeholder="Password" required>
+			<input type="password" placeholder="Confirm Password" required>
+			<button type="submit">Sign Up</button>
+		</form>
+		<div class="switch-form">
+			<p>Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+		</div>
+	</div>
+</div>
+<!-- User Dashboard -->
+<div class="user-dashboard" id="userDashboard">
+<span class="close-dashboard" id="closeDashboard">&times;</span>
+<h3>User Dashboard</h3>
+<ul>
+<li><a href="#"><i class="fas fa-user"></i> My Account</a></li>
+<li><a href="#"><i class="fas fa-ticket-alt"></i> My Bookings</a></li>
+<li><a href="#"><i class="fas fa-heart"></i> Wishlist</a></li>
+<li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+<li><a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+</ul>
+</div>
+<section class="hero-section">
+<div class="container">
+<div class="hero-content">
+<h1 data-aos="fade-up">INDIAN RAILWAYS</h1>
+<p data-aos="fade-up" data-aos-delay="200">Safety | Security | Punctuality</p>
+</div>
+</div>
+</section>
+<section class="search-section">
+<div class="container">
+<h2 class="text-center mb-4">BOOK TICKETS</h2>
+<ul class="nav nav-tabs search-tabs justify-content-center mb-4" id="searchTabs" role="tablist">
+<li class="nav-item">
+<a class="nav-link active" id="trains-tab" data-toggle="tab" href="#trains" role="tab">Trains</a>
+</li>
+ 
+
+
+<li class="nav-item">
+<a class="nav-link" id="buses-tab" data-toggle="tab" href="#buses" role="tab">Buses</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" id="flights-tab" data-toggle="tab" href="#flights" role="tab">Flights</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" id="hotels-tab" data-toggle="tab" href="#hotels" role="tab">Hotels</a>
+</li>
+</ul>
+<div class="tab-content" id="searchTabsContent">
+<div class="tab-pane fade show active" id="trains" role="tabpanel">
+<form class="search-form">
+<div class="row align-items-end">
+<div class="col-md-3 mb-3">
+<label for="from">From</label>
+<input type="text" class="form-control" id="from" placeholder="From">
+</div>
+<div class="col-md-1 mb-3 text-center">
+<button type="button" id="flipButton" class="btn btn-link">
+<i class="fas fa-exchange-alt"></i>
+</button>
+</div>
+<div class="col-md-3 mb-3">
+<label for="to">To</label>
+<input type="text" class="form-control" id="to" placeholder="To">
+</div>
+<div class="col-md-2 mb-3">
+<label for="date">Date</label>
+<input type="date" class="form-control" id="date">
+</div>
+<div class="col-md-3 mb-3">
+<label for="class">Class</label>
+<select class="form-control" id="class">
+<option>Select Class</option>
+<option>Sleeper Class</option>
+<option>First AC</option>
+<option>Second AC</option>
+<option>Third AC</option>
+</select>
+</div>
+<div class="col-md-3 mb-3">
+<label for="quota">Quota</label>
+<select class="form-control" id="quota">
+<option>General</option>
+<option>Tatkal</option>
+</select>
+</div>
+<div class="col-md-3 mb-3">
+<button type="submit" class="btn search-btn btn-block">Search Trains</button>
+</div>
+</div>
+</form>
+</div>
+<div class="tab-pane fade" id="buses" role="tabpanel">
+<form class="search-form">
+<div class="row">
+<div class="col-md-3 mb-3">
+<input type="text" class="form-control" placeholder="From">
+</div>
+<div class="col-md-3 mb-3">
+<input type="text" class="form-control" placeholder="To">
+</div>
+<div class="col-md-3 mb-3">
+<input type="date" class="form-control">
+</div>
+<div class="col-md-3 mb-3">
+<button type="submit" class="btn search-btn btn-block">Search Buses</button>
+</div>
+</div>
+</form>
+</div>
+<div class="tab-pane fade" id="flights" role="tabpanel">
+<form class="search-form">
+<div class="row">
+<div class="col-md-3 mb-3">
+<input type="text" class="form-control" placeholder="From">
+</div>
+<div class="col-md-3 mb-3">
+<input type="text" class="form-control" placeholder="To">
+</div>
+<div class="col-md-2 mb-3">
+<input type="date" class="form-control" placeholder="Departure">
+</div>
+<div class="col-md-2 mb-3">
+<input type="date" class="form-control" placeholder="Return">
+</div>
+<div class="col-md-2 mb-3">
+<button type="submit" class="btn search-btn btn-block">Search Flights</button>
+</div>
+</div>
+ 
+
+
+</form>
+</div>
+<div class="tab-pane fade" id="hotels" role="tabpanel">
+<form class="search-form">
+<div class="row">
+<div class="col-md-3 mb-3">
+<input type="text" class="form-control" placeholder="Destination">
+</div>
+<div class="col-md-3 mb-3">
+<input type="date" class="form-control" placeholder="Check-in">
+</div>
+<div class="col-md-3 mb-3">
+<input type="date" class="form-control" placeholder="Check-out">
+</div>
+<div class="col-md-3 mb-3">
+<button type="submit" class="btn search-btn btn-block">Search Hotels</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>
+<section class="popular-destinations">
+<div class="container">
+<div class="section-title">
+<h2 data-aos="fade-up">HOLIDAYS
+<h2 data-aos="fade-up">Popular Destinations</h2>
+</div>
+<div class="row">
+<div class="col-md-4" data-aos="fade-up">
+<div class="card destination-card">
+<img src="goa.png" class="card-img-top" alt="Goa">
+<div class="card-body">
+<h5 class="card-title">Goa</h5>
+<p class="card-text">Sun, sand, and sea await you in Goa.</p>
+<a href="#" class="btn btn-primary">Explore</a>
+</div>
+</div>
+</div>
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+<div class="card destination-card">
+<img src="kerala.png" class="card-img-top" alt="Kerala">
+<div class="card-body">
+<h5 class="card-title">Kerala</h5>
+<p class="card-text">Experience the beauty of God's Own Country.</p>
+<a href="#" class="btn btn-primary">Explore</a>
+</div>
+</div>
+</div>
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+<div class="card destination-card">
+<img src="rajasthan.png" class="card-img-top" alt="Rajasthan">
+<div class="card-body">
+<h5 class="card-title">Rajasthan</h5>
+<p class="card-text">Discover the royal heritage of Rajasthan.</p>
+<a href="#" class="btn btn-primary">Explore</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="offers-section">
+<div class="container">
+<div class="section-title">
+<h2 data-aos="fade-up">Special Offers</h2>
+</div>
+<div class="row">
+<div class="col-md-4" data-aos="fade-up">
+<div class="offer-card">
+<i class="fas fa-plane offer-icon"></i>
+<h4>Flight Deals</h4>
+<p>Save up to 30% on international flights</p>
+<a href="#" class="btn btn-outline-primary">View Deals</a>
+</div>
+</div>
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+<div class="offer-card">
+<i class="fas fa-hotel offer-icon"></i>
+<h4>Hotel Discounts</h4>
+<p>Get 20% off on luxury hotel bookings</p>
+<a href="#" class="btn btn-outline-primary">View Deals</a>
+</div>
+</div>
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+<div class="offer-card">
+<i class="fas fa-suitcase-rolling offer-icon"></i>
+<h4>Holiday Packages</h4>
+ 
+
+
+<p>All-inclusive packages starting at ₹20,000</p>
+<a href="#" class="btn btn-outline-primary">View Deals</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="testimonials-section py-5">
+<div class="container">
+<div class="section-title">
+<h2 data-aos="fade-up">What Our Customers Say</h2>
+</div>
+<div class="row">
+<div class="col-md-4" data-aos="fade-up">
+<div class="card">
+<div class="card-body">
+<p class="card-text">"IRCTC made my trip planning so easy! Their service is top-notch."</p>
+<footer class="blockquote-footer">Priya Sharma</footer>
+</div>
+</div>
+</div>
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+<div class="card">
+<div class="card-body">
+<p class="card-text">"I saved a lot on my flight bookings. Highly recommended!"</p>
+<footer class="blockquote-footer">Rahul Gupta</footer>
+</div>
+</div>
+</div>
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+<div class="card">
+<div class="card-body">
+<p class="card-text">"The holiday package I booked was exactly as described. Great experience!"</p>
+<footer class="blockquote-footer">Anita Desai</footer>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-md-4">
+<h5> IRCTC Trains</h5>
+<p>Your one-stop solution for all your travel needs. Book trains, buses, flights, and hotels with ease.</p>
+</div>
+<div class="col-md-4">
+<h5>Quick Links</h5>
+<ul class="list-unstyled footer-links">
+<li><a href="#">About Us</a></li>
+<li><a href="#">Contact Us</a></li>
+<li><a href="#">Terms & Conditions</a></li>
+<li><a href="#">Privacy Policy</a></li>
+</ul>
+</div>
+<div class="col-md-4">
+<h5>Connect With Us</h5>
+<div class="social-icons">
+<a href="#"><i class="fab fa-facebook"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-linkedin"></i></a>
+</div>
+</div>
+</div>
+<hr>
+<div class="text-center">
+<p>&copy; 2024 IRCTC. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+AOS.init({ 
+    duration: 1000, 
+    once: true 
+});
+
+// User Dashboard Toggle
+const userAvatar = document.getElementById('userAvatar');
+const userDashboard = document.getElementById('userDashboard');
+const closeDashboard = document.getElementById('closeDashboard');
+
+function toggleDashboard() {
+    if (userDashboard.style.display === 'block') {
+        userDashboard.style.display = 'none';
+    } else {
+        userDashboard.style.display = 'block';
+    }
+}
+
+userAvatar.addEventListener('click', toggleDashboard);
+closeDashboard.addEventListener('click', toggleDashboard);
+
+window.addEventListener('click', function(event) {
+    if (!userDashboard.contains(event.target) && event.target !== userAvatar) {
+        userDashboard.style.display = 'none';
+    }
+});
+
+// Login/Signup Modal Scripts
+const loginBtn = document.getElementById('loginBtn');
+const signupBtn = document.getElementById('signupBtn');
+const loginModal = document.getElementById('loginModal');
+const signupModal = document.getElementById('signupModal');
+const closeBtns = document.getElementsByClassName('close-modal');
+const switchToSignup = document.getElementById('switchToSignup');
+const switchToLogin = document.getElementById('switchToLogin');
+
+loginBtn.onclick = () => loginModal.style.display = "block";
+signupBtn.onclick = () => signupModal.style.display = "block";
+
+for (let closeBtn of closeBtns) {
+    closeBtn.onclick = function() {
+        loginModal.style.display = "none";
+        signupModal.style.display = "none";
+    }
+}
+
+window.onclick = function(event) {
+    if (event.target == loginModal) {
+        loginModal.style.display = "none";
+    }
+    if (event.target == signupModal) {
+        signupModal.style.display = "none";
+    }
+}
+
+switchToSignup.onclick = function() {
+    loginModal.style.display = "none";
+    signupModal.style.display = "block";
+}
+
+switchToLogin.onclick = function() {
+    signupModal.style.display = "none";
+    loginModal.style.display = "block";
+}
+
+// Flip button functionality
+document.getElementById('flipButton').addEventListener('click', function() {
+    var fromInput = document.getElementById('from');
+    var toInput = document.getElementById('to');
+    var temp = fromInput.value;
+    fromInput.value = toInput.value;
+    toInput.value = temp;
+});
+</script>
+</body>
+</html>

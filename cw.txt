@@ -1,0 +1,12 @@
+I have no idea what I am doing anyways
+Alright, we are making a personal porfolio 
+grp act, 3rd week of nov, project we need to find our own problem ig, it would be a web app
+for portfolio, have 5 screenshots
+
+
+
+protfolio:
+nav bar, about,
+academics, achievements, certifications, links
+volunteering, events, etc,
+contact, form,

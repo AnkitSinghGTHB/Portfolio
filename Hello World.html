@@ -1,57 +1,756 @@
 <!DOCTYPE html>
-<head>
-	<title>Hello</title>
-</head>
-<body>
-I have no idea what I am doing anyways<br>
-Alright, we are making a personal porfolio
-grp act, 3rd week of nov, project we need to find our own problem ig, it would be a web app
-<h1 style="color:DodgerBlue"><strong>Ankit</strong> Singh</h1>
-<h3>Sophomore | VIT Bhopal University</h3>
-<hr>
-<h4>CGPA: <mark>xyz</mark><br>
-Skills: C++ | Python | Java</h4>
-<hr>
-<h2 style="color:MediumSeaGreen;">Projects</h2>
-<section>
-<article style="float:right; padding:20px;">
-Mera khel khatam hai
-<table style="padding:5px; border:1px solid black"> <--need to make equi dist for th & td>
-<tr><th>Proj</th><th>Effort<th><th>Rating</th>
-</tr>
-<tr><td>1</td><td>High</td><td>7</td></tr>
-<tr><td>2</td><td>Medium</td><td>5</td></tr>
-<tr><td>4</td><td>High</td><td>9</td></tr>
-</table>
-</article>
-<dl>
-<dt><h4>Project 1</h4></dt>
-<dd><p>About <b>Project 1</b>. Lorem Ipsum Dolor</p></dd>
-<dt><h4>Project <em>2</em></h4></dt>
-<dd><p><i>About Project 2</i>. Loreal Prims Iolod</p></dd>
-<dt><h4>Project 4</h4></dt>
-<dd><p>My favourite project is Project <del>3</del> <ins>4</ins></p></dd>
-</dl>	
-</section>
-<hr>
-<h2>About <sup><small>me</small></sup></h2>
-<p>Hello everyone, I am here to learn.</p>
-<hr>
-<h2>Things to do</h2>
-<ul>
-<li>Take any road</li>
-<li>Get a vehicle</li>
-<li>Go to Rome 🐰⌚</li>
-</ul>
-<hr>
-<h2 style="color:Tomato;">Contact <sub>me</sub></h2>
-<p>
-<small>You can reach out to me using the following:</small><br>
-Phone: +91 xyzxyzxyz<br>
-Email: <a href="mailto:abcdefgh@gmail.com">abcdefgh@gmail.com</a><br>
-LinkedIn: <a href="linkedin.com/xyzabcd">xyzabcd</a><br>
-</p>
-<p>
-Direct message me!
-</p>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ankit Singh - Portfolio</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #1a1a1a;
+        color: #333;
+        line-height: 1.6;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        box-shadow: none;
+        position: relative;
+      }
+      .container > * {
+        position: relative;
+      }
+      header {
+        background: #2d2d2d;
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      nav {
+        background: #333;
+        padding: 15px 0;
+      }
+      nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      nav li {
+        margin: 0 20px;
+      }
+      nav a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 15px;
+        transition: background 0.3s;
+      }
+      nav a:hover {
+        background: #555;
+      }
+      section {
+        padding: 40px 20px;
+        background: white;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        margin: 0;
+        font-size: 2.5em;
+      }
+      h2 {
+        color: #667eea;
+        border-bottom: 3px solid #667eea;
+        padding-bottom: 10px;
+      }
+      h3 {
+        color: #764ba2;
+      }
+      .profile-img {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 5px solid white;
+        margin: 20px auto;
+        display: block;
+        background: #2d2d2d;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+      }
+      th {
+        background-color: #2d2d2d;
+        color: white;
+      }
+      tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+      aside {
+        background: #f8f9fa;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #667eea;
+      }
+      footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+      .footer-links a {
+        color: #fff;
+        margin: 0 10px;
+        text-decoration: none;
+      }
+      .contact-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-top: 20px;
+      }
+      .contact-item {
+        flex: 1;
+        min-width: 200px;
+      }
+      .projects-heading {
+        color: MediumSeaGreen;
+      }
+      .contact-heading {
+        color: Tomato;
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+      }
+      .skill-card {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        border: 2px solid #667eea;
+      }
+      form {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+      fieldset {
+        border: 2px solid #667eea;
+        border-radius: 5px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      legend {
+        font-weight: bold;
+        color: #667eea;
+        padding: 0 10px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+      button {
+        background: #2d2d2d;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s;
+      }
+      button:hover {
+        background: #1a1a1a;
+      }
+      output {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+        color: #667eea;
+      }
+      details {
+        margin: 10px 0;
+        padding: 10px;
+        background: #f8f9fa;
+        border-radius: 5px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+        color: #667eea;
+      }
+      .project-list ol {
+        padding-left: 20px;
+      }
+      .project-list li {
+        margin: 10px 0;
+        padding: 10px;
+        background: #f8f9fa;
+        border-radius: 5px;
+      }
+      .project-stats {
+        margin-top: 10px;
+        padding: 8px;
+        background: #e3e8f5;
+        border-left: 3px solid #667eea;
+        border-radius: 4px;
+      }
+      mark {
+        background-color: #ffeb3b;
+        padding: 2px 5px;
+      }
+      sub,
+      sup {
+        color: #764ba2;
+      }
+      .col-40 {
+        width: 40%;
+      }
+      .col-30 {
+        width: 30%;
+      }
+      .svg-icon {
+        width: 40px;
+        height: 40px;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      .header-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 0;
+      }
+      header {
+        position: relative;
+      }
+      header > * {
+        position: relative;
+        z-index: 1;
+      }
+      .section-divider {
+        margin: 40px 0;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <img src="me.jpg" alt="Profile Picture" class="profile-img" />
+        <h1>Ankit Singh</h1>
+        <h3>Sophomore | VIT Bhopal University</h3>
+        <p>Web Developer | Software Engineer | Problem Solver</p>
+      </header>
+
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <section id="about">
+        <h2>
+          About <sup><small>me</small></sup>
+        </h2>
+        <article>
+          <p>
+            Hello everyone! I am <strong>Ankit Singh</strong>, a passionate
+            <em>Sophomore</em> student at <b>VIT Bhopal University</b>. I love
+            learning new technologies and building innovative solutions. My
+            journey in computer science has been <i>exciting</i> and
+            <mark>challenging</mark>, pushing me to grow both academically and
+            personally.
+          </p>
+          <aside>
+            <h3>Fun Fact</h3>
+            <p>
+              <small
+                >Did you know? I believe in continuous learning and improvement.
+                Every project is an opportunity to grow!</small
+              >
+            </p>
+          </aside>
+          <p>
+            I am here to learn and contribute to the tech community. My goal is
+            to become a <del>good</del> <ins>excellent</ins> software engineer
+            who can solve real-world problems.
+          </p>
+        </article>
+
+      </section>
+
+      <section id="skills">
+        <h2>Skills & Technologies</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Programming Languages</h3>
+            <ul>
+              <li>C++ - Advanced</li>
+              <li>Python - Advanced</li>
+              <li>Java - Intermediate</li>
+              <li>JavaScript - Intermediate</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3>Web Technologies</h3>
+            <ul>
+              <li>HTML5 & CSS3</li>
+              <li>JavaScript (ES6+)</li>
+              <li>React.js</li>
+              <li>Node.js</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3>Tools & Others</h3>
+            <ul>
+              <li>Version Control: Git, GitHub</li>
+              <li>IDEs: VS Code, IntelliJ IDEA</li>
+              <li>Databases: MySQL, MongoDB</li>
+            </ul>
+          </div>
+        </div>
+
+        <details>
+          <summary>View Skill Ratings</summary>
+          <table>
+            <colgroup>
+              <col class="col-40" />
+              <col class="col-30" />
+              <col class="col-30" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Skill</th>
+                <th>Level</th>
+                <th>Years of Experience</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>C++</strong></td>
+                <td>Advanced</td>
+                <td>3+</td>
+              </tr>
+              <tr>
+                <td><strong>Python</strong></td>
+                <td>Advanced</td>
+                <td>2+</td>
+              </tr>
+              <tr>
+                <td><strong>Java</strong></td>
+                <td>Intermediate</td>
+                <td>1+</td>
+              </tr>
+              <tr>
+                <td><strong>Web Development</strong></td>
+                <td>Intermediate</td>
+                <td>1+</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+
+      </section>
+
+      <section id="projects">
+        <h2 class="projects-heading">Projects</h2>
+        <article>
+          <div class="project-list">
+            <ol>
+              <li>
+                <h4><strong>Project 1</strong>: E-Commerce Platform</h4>
+                <p>
+                  Built a full-stack e-commerce application using
+                  <b>React</b> and <b>Node.js</b>. Features include user
+                  authentication, product catalog, shopping cart, and payment
+                  integration.
+                </p>
+                <p>
+                  <small>Technologies: React, Node.js, MongoDB, Express</small>
+                </p>
+                <div class="project-stats">
+                  <strong>Effort:</strong> High | <strong>Duration:</strong> 3
+                  months | <strong>Rating:</strong> 9/10
+                </div>
+              </li>
+              <li>
+                <h4><em>Project 2</em>: Task Management System</h4>
+                <p>
+                  <i>About Project 2</i>. Developed a collaborative task
+                  management system with real-time updates. This project helped
+                  me understand <mark>async programming</mark> and WebSocket
+                  connections.
+                </p>
+                <p>
+                  <small
+                    >Technologies: Python, Flask, WebSocket, PostgreSQL</small
+                  >
+                </p>
+                <div class="project-stats">
+                  <strong>Effort:</strong> Medium | <strong>Duration:</strong> 2
+                  months | <strong>Rating:</strong> 7/10
+                </div>
+              </li>
+              <li>
+                <h4>Project 3: Data Visualization Dashboard</h4>
+                <p>
+                  Created an interactive dashboard for data visualization using
+                  modern web technologies. Integrated multiple APIs and
+                  implemented responsive design principles.
+                </p>
+                <p>
+                  <small>Technologies: JavaScript, D3.js, HTML5, CSS3</small>
+                </p>
+                <div class="project-stats">
+                  <strong>Effort:</strong> Medium |
+                  <strong>Duration:</strong> 1.5 months |
+                  <strong>Rating:</strong> 8/10
+                </div>
+              </li>
+              <li>
+                <h4>Project 4: Machine Learning Classifier</h4>
+                <p>
+                  My favourite project is Project <del>3</del> <ins>4</ins>!
+                  Built a machine learning classifier using Python and
+                  scikit-learn. Achieved <sub>92%</sub> accuracy on test
+                  dataset.
+                </p>
+                <p>
+                  <small
+                    >Technologies: Python, scikit-learn, Pandas, NumPy</small
+                  >
+                </p>
+                <div class="project-stats">
+                  <strong>Effort:</strong> High | <strong>Duration:</strong> 4
+                  months | <strong>Rating:</strong> 10/10
+                </div>
+              </li>
+            </ol>
+          </div>
+        </article>
+        <div class="section-divider">
+
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Degree</th>
+              <th>Institution</th>
+              <th>Year</th>
+              <th>CGPA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bachelor of Technology (B.Tech)</td>
+              <td>VIT Bhopal University</td>
+              <td>2023 - Present</td>
+              <td><mark>9.2/10</mark></td>
+            </tr>
+            <tr>
+              <td>Higher Secondary</td>
+              <td>High School Name</td>
+              <td>2021 - 2023</td>
+              <td>92%</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="experience">
+        <h2>Experience & Achievements</h2>
+        <dl>
+          <dt><h3>Software Development Intern</h3></dt>
+          <dd>
+            <p><strong>Company Name</strong> | Summer 2024</p>
+            <p>
+              Worked on developing RESTful APIs and implementing database
+              optimization techniques. Collaborated with a team of 5 developers
+              on a major project.
+            </p>
+          </dd>
+          <dt><h3>Competitive Programming</h3></dt>
+          <dd>
+            <p>
+              Achieved <mark>Expert</mark> rating on Codeforces and solved 500+
+              problems across various platforms.
+            </p>
+          </dd>
+          <dt><h3>Open Source Contributor</h3></dt>
+          <dd>
+            <p>
+              Contributed to multiple open-source projects, including bug fixes
+              and feature implementations.
+            </p>
+          </dd>
+        </dl>
+      </section>
+
+      <section id="certifications">
+        <h2>Certifications</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Web Development</h3>
+            <ul>
+              <li>Full Stack Web Development - Udemy (2024)</li>
+              <li>React.js Advanced Concepts - Coursera (2024)</li>
+              <li>JavaScript ES6+ - freeCodeCamp (2023)</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3>Programming & Computer Science</h3>
+            <ul>
+              <li>Data Structures and Algorithms - Stanford Online (2024)</li>
+              <li>Python Professional Certification - Microsoft (2023)</li>
+              <li>C++ Programming - Codecademy (2023)</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3>Cloud & DevOps</h3>
+            <ul>
+              <li>AWS Cloud Practitioner - Amazon (2024)</li>
+              <li>Docker Essentials - Linux Foundation (2024)</li>
+              <li>Git & GitHub Professional - GitLab (2023)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="volunteering">
+        <h2>Volunteering & Community</h2>
+        <dl>
+          <dt><h3>Code for Change</h3></dt>
+          <dd>
+            <p><strong>Tech Mentor</strong> | 2024 - Present</p>
+            <p>
+              Mentoring underprivileged students in programming basics and web development.
+              Conducted weekly workshops reaching over 50 students.
+            </p>
+          </dd>
+          <dt><h3>University Tech Club</h3></dt>
+          <dd>
+            <p><strong>Event Coordinator</strong> | 2023 - Present</p>
+            <p>
+              Organizing technical workshops and coding competitions.
+              Led a team of 10 volunteers in conducting monthly tech meetups.
+            </p>
+          </dd>
+          <dt><h3>Environmental Tech Initiative</h3></dt>
+          <dd>
+            <p><strong>Project Lead</strong> | 2024</p>
+            <p>
+              Developed a waste management tracking system for the campus.
+              Reduced paper waste by 30% through digitization.
+            </p>
+          </dd>
+        </dl>
+      </section>
+
+      <section id="events">
+        <h2>Events & Conferences</h2>
+        <div class="project-list">
+          <ol>
+            <li>
+              <h4><strong>VIT Tech Summit 2025</strong></h4>
+              <p>
+                Presented research on "AI in Education" at the annual university tech summit.
+                Won best presentation award.
+              </p>
+              <div class="project-stats">
+                <strong>Role:</strong> Speaker | <strong>Date:</strong> March 2025
+              </div>
+            </li>
+            <li>
+              <h4><strong>National Hackathon 2024</strong></h4>
+              <p>
+                Led a team of 4 in developing a smart healthcare solution.
+                Secured 2nd position among 100+ teams.
+              </p>
+              <div class="project-stats">
+                <strong>Role:</strong> Team Lead | <strong>Date:</strong> December 2024
+              </div>
+            </li>
+            <li>
+              <h4><strong>Google Developer Days</strong></h4>
+              <p>
+                Participated in workshops on Cloud Computing and Machine Learning.
+                Networked with industry professionals.
+              </p>
+              <div class="project-stats">
+                <strong>Role:</strong> Participant | <strong>Date:</strong> October 2024
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 class="contact-heading">Contact <sub>me</sub></h2>
+        <p>
+          <small>You can reach out to me using the following methods:</small>
+        </p>
+
+        <form id="contactForm">
+          <fieldset>
+            <legend>Send me a Message</legend>
+            <label for="name">Name:</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              placeholder="Your Name"
+            />
+
+            <label for="email">Email:</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="your.email@example.com"
+            />
+
+            <label for="subject">Subject:</label>
+            <select id="subject" name="subject">
+              <optgroup label="General">
+                <option value="general">General Inquiry</option>
+                <option value="collab">Collaboration</option>
+              </optgroup>
+              <optgroup label="Professional">
+                <option value="job">Job Opportunity</option>
+                <option value="internship">Internship</option>
+              </optgroup>
+            </select>
+
+            <label for="message">Message:</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              placeholder="Your message here..."
+            ></textarea>
+
+            <label for="skills-list">Your Skills (if applicable):</label>
+            <input
+              list="skills-list"
+              name="user-skills"
+              placeholder="Select or type a skill"
+            />
+            <datalist id="skills-list">
+              <option value="Web Development"></option>
+              <option value="Mobile Development"></option>
+              <option value="Data Science"></option>
+              <option value="Machine Learning"></option>
+              <option value="DevOps"></option>
+            </datalist>
+
+            <button type="submit">Send Message</button>
+            <output id="form-output" for="name email message"></output>
+          </fieldset>
+        </form>
+
+        <details>
+          <summary>Contact Information</summary>
+          <div class="contact-grid">
+            <div class="contact-item">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="#667eea">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+              <strong>Phone:</strong>
+              <a href="tel:+91xxxxxxxxxx">+91 xxxxxxxxxx</a><br />
+            </div>
+            <div class="contact-item">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="#667eea">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+              <strong>Email:</strong>
+              <a href="mailto:ankit.singh@example.com">ankit.singh@example.com</a><br />
+            </div>
+            <div class="contact-item">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="#667eea">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              <strong>LinkedIn:</strong>
+              <a href="https://linkedin.com/in/ankitsingh" target="_blank" rel="noopener">linkedin.com/in/ankitsingh</a><br />
+            </div>
+            <div class="contact-item">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="#667eea">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              <strong>GitHub:</strong>
+              <a href="https://github.com/ankitsingh" target="_blank" rel="noopener">github.com/ankitsingh</a><br />
+            </div>
+            <div class="contact-item">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="#667eea">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+              <strong>Portfolio:</strong>
+              <a href="https://ankitsingh.dev" target="_blank" rel="noopener">ankitsingh.dev</a>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <footer>
+        <p><small>&copy; 2025 Ankit Singh. All rights reserved.</small></p>
+        <p>Built with HTML5, CSS3, and JavaScript</p>
+        <p>
+          <div class="footer-links">
+            <a href="#about">About</a> |
+            <a href="#projects">Projects</a> |
+            <a href="#contact">Contact</a>
+          </div>
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const output = document.getElementById("form-output");
+          output.textContent =
+            "Thank you! Your message has been received. (This is a demo)";
+        });
+    </script>
+  </body>
+</html>

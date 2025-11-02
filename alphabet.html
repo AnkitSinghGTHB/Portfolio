@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alphabet Chart</title>
+    <style>
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+        margin: 20px 0;
+      }
+      th,
+      td {
+        border: 1px solid #000;
+        padding: 10px;
+        font-size: 24px;
+      }
+      a {
+        text-decoration: none;
+        color: #000;
+        display: block;
+        padding: 10px;
+      }
+      a:hover {
+        background-color: #f0f0f0;
+      }
+      .example {
+        display: none;
+        margin-top: 20px;
+        font-size: 24px;
+        font-weight: bold;
+      }
+      #A:target ~ .example[data-letter="A"],
+      #B:target ~ .example[data-letter="B"],
+      #C:target ~ .example[data-letter="C"],
+      #D:target ~ .example[data-letter="D"],
+      #E:target ~ .example[data-letter="E"],
+      #F:target ~ .example[data-letter="F"],
+      #G:target ~ .example[data-letter="G"],
+      #H:target ~ .example[data-letter="H"],
+      #I:target ~ .example[data-letter="I"],
+      #J:target ~ .example[data-letter="J"],
+      #K:target ~ .example[data-letter="K"],
+      #L:target ~ .example[data-letter="L"],
+      #M:target ~ .example[data-letter="M"],
+      #N:target ~ .example[data-letter="N"],
+      #O:target ~ .example[data-letter="O"],
+      #P:target ~ .example[data-letter="P"],
+      #Q:target ~ .example[data-letter="Q"],
+      #R:target ~ .example[data-letter="R"],
+      #S:target ~ .example[data-letter="S"],
+      #T:target ~ .example[data-letter="T"],
+      #U:target ~ .example[data-letter="U"],
+      #V:target ~ .example[data-letter="V"],
+      #W:target ~ .example[data-letter="W"],
+      #X:target ~ .example[data-letter="X"],
+      #Y:target ~ .example[data-letter="Y"],
+      #Z:target ~ .example[data-letter="Z"] {
+        display: table-cell;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Alphabet Chart</h1>
+
+    <table>
+      <tr>
+        <td><a href="a.png" id="A">A</a></td>
+        <td><a href="b.png" id="B">B</a></td>
+        <td><a href="c.jpeg" id="C">C</a></td>
+        <td><a href="d.jpeg" id="D">D</a></td>
+        <td><a href="e.jpeg" id="E">E</a></td>
+        <td><a href="f.jpeg" id="F">F</a></td>
+      </tr>
+      <tr>
+        <td><a href="g.jpeg" id="G">G</a></td>
+        <td><a href="h.jpeg" id="H">H</a></td>
+        <td><a href="i.jpeg" id="I">I</a></td>
+        <td><a href="j.webp" id="J">J</a></td>
+        <td><a href="k.jpeg" id="K">K</a></td>
+        <td><a href="l.webp" id="L">L</a></td>
+      </tr>
+      <tr>
+        <td><a href="m.jpeg" id="M">M</a></td>
+        <td><a href="n.jpeg" id="N">N</a></td>
+        <td><a href="o.jpeg" id="O">O</a></td>
+        <td><a href="p.jpeg" id="P">P</a></td>
+        <td><a href="q.jpeg" id="Q">Q</a></td>
+        <td><a href="r.jpeg" id="R">R</a></td>
+      </tr>
+      <tr>
+        <td><a href="s.jpeg" id="S">S</a></td>
+        <td><a href="t.jpeg" id="T">T</a></td>
+        <td><a href="u.jpeg" id="U">U</a></td>
+        <td><a href="v.jpeg" id="V">V</a></td>
+        <td><a href="w.jpeg" id="W">W</a></td>
+        <td><a href="x.jpeg" id="X">X</a></td>
+      </tr>
+      <tr>
+        <td><a href="y.jpeg" id="Y">Y</a></td>
+        <td><a href="z.jpeg" id="Z">Z</a></td>
+        <td colspan="4"></td>
+      </tr>
+      <tr>
+        <td class="example" data-letter="A">A is for Apple</td>
+        <td class="example" data-letter="B">B is for Ball</td>
+        <td class="example" data-letter="C">C is for Cat</td>
+        <td class="example" data-letter="D">D is for Dog</td>
+        <td class="example" data-letter="E">E is for Elephant</td>
+        <td class="example" data-letter="F">F is for Fish</td>
+      </tr>
+      <tr>
+        <td class="example" data-letter="G">G is for Giraffe</td>
+        <td class="example" data-letter="H">H is for Hat</td>
+        <td class="example" data-letter="I">I is for Ice Cream</td>
+        <td class="example" data-letter="J">J is for Jug</td>
+        <td class="example" data-letter="K">K is for Kite</td>
+        <td class="example" data-letter="L">L is for Lion</td>
+      </tr>
+      <tr>
+        <td class="example" data-letter="M">M is for Monkey</td>
+        <td class="example" data-letter="N">N is for Nest</td>
+        <td class="example" data-letter="O">O is for Orange</td>
+        <td class="example" data-letter="P">P is for Parrot</td>
+        <td class="example" data-letter="Q">Q is for Queen</td>
+        <td class="example" data-letter="R">R is for Rabbit</td>
+      </tr>
+      <tr>
+        <td class="example" data-letter="S">S is for Sun</td>
+        <td class="example" data-letter="T">T is for Tiger</td>
+        <td class="example" data-letter="U">U is for Umbrella</td>
+        <td class="example" data-letter="V">V is for Violin</td>
+        <td class="example" data-letter="W">W is for Whale</td>
+        <td class="example" data-letter="X">X is for Xylophone</td>
+      </tr>
+      <tr>
+        <td class="example" data-letter="Y">Y is for Yacht</td>
+
+        <td class="example" data-letter="Z">Z is for Zebra</td>
+        <td colspan="4"></td>
+      </tr>
+    </table>
+  </body>
+</html>
